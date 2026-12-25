@@ -1,5 +1,5 @@
-"""Pobiera ceny lotów Polska -> Los Angeles z publicznego serwera Kiwi.com i zapisuje site/data.json."""
-import datetime as T, json, pathlib, sys, time, urllib.request
+"""Pobiera ceny lotów Polska -> Los Angeles z Kiwi.com i Google Flights (przez SerpApi) i zapisuje site/data.json."""
+import datetime as T, json, os, pathlib, random, sys, time, urllib.parse, urllib.request
 from zoneinfo import ZoneInfo
 
 # --- Tu zmienisz podróż ---
@@ -8,6 +8,9 @@ WYLOT_OD, WYLOT_DO = T.date(2027, 9, 1), T.date(2027, 9, 16)
 NOCY_OD, NOCY_DO = 13, 21
 MIASTA = {'WAW': 'Warszawa', 'KRK': 'Kraków', 'GDN': 'Gdańsk', 'WRO': 'Wrocław', 'KTW': 'Katowice', 'POZ': 'Poznań'}
 MAX_LOT_TAM = 22 * 3600  # pomijaj podróże dłuższe niż 22 h
+# Darmowy plan SerpApi to 250 wyszukiwań na miesiąc, więc najwyżej 7 dziennie:
+GOOGLE_KONTROLA = 2  # najtańsze znane loty z Google, sprawdzane codziennie
+GOOGLE_NOWE = 5      # inne miasta i daty, codziennie inny zestaw
 # --------------------------
 
 URL = 'https://mcp.kiwi.com'
@@ -89,6 +92,66 @@ def oferty(dane, osoby, dzis):
     return wynik
 
 
+PRZESIADKI = {'AMS': 'Amsterdam', 'CDG': 'Paryż', 'LHR': 'Londyn', 'FRA': 'Frankfurt', 'MUC': 'Monachium',
+              'ZRH': 'Zurych', 'VIE': 'Wiedeń', 'CPH': 'Kopenhaga', 'HEL': 'Helsinki', 'ARN': 'Sztokholm',
+              'OSL': 'Oslo', 'KEF': 'Reykjavik', 'IST': 'Stambuł', 'WAW': 'Warszawa', 'BRU': 'Bruksela',
+              'DUB': 'Dublin', 'MAD': 'Madryt', 'LIS': 'Lizbona', 'JFK': 'Nowy Jork', 'EWR': 'Nowy Jork',
+              'ORD': 'Chicago', 'DFW': 'Dallas', 'SFO': 'San Francisco', 'SEA': 'Seattle', 'ATL': 'Atlanta'}
+
+
+def google(klucz, skad, dep, ret, osoby, dzis):
+    parametry = dict(engine='google_flights', departure_id=skad, arrival_id=CEL, outbound_date=dep, return_date=ret,
+                     type=1, travel_class=1, adults=osoby, currency='PLN', hl='pl', gl='pl', deep_search='true',
+                     api_key=klucz)
+    with urllib.request.urlopen('https://serpapi.com/search.json?' + urllib.parse.urlencode(parametry), timeout=180) as odp:
+        dane = json.load(odp)
+    if dane.get('error') and 'any results' not in dane['error']:
+        raise RuntimeError(dane['error'])
+    wynik = []
+    loty = [l for l in dane.get('best_flights', []) + dane.get('other_flights', []) if l.get('price')]
+    for lot in sorted(loty, key=lambda l: l['price']):
+        odcinki, czas = lot['flights'], lot['total_duration']
+        air = ', '.join(dict.fromkeys(linia(o['airline']) for o in odcinki))
+        if czas * 60 > MAX_LOT_TAM or any(w['air'] == air for w in wynik):
+            continue
+        # Google podaje tu tylko lot tam; "price" to cena w obie strony dla wszystkich osób.
+        wynik.append({'src': 'Google', 'from': skad, 'city': MIASTA[skad], 'air': air, 'stops': len(odcinki) - 1,
+                      'via': ', '.join(PRZESIADKI.get(p['id'], p['id']) for p in lot.get('layovers', [])),
+                      'dep': dep, 'ret': ret, 't1': odcinki[0]['departure_airport']['time'][-5:],
+                      't2': odcinki[-1]['arrival_airport']['time'][-5:], 'dur': f'{czas // 60} h {czas % 60} min',
+                      'total': round(lot['price']), 'pax': osoby, 'seen': dzis})
+        if len(wynik) == 4:
+            break
+    return wynik
+
+
+def ceny_google(klucz, stare, od, dzis):
+    """Zwraca aktualne oferty z Google i liczbę błędów."""
+    grupa = lambda o: (o['from'], o['dep'], o['ret'], o['pax'])
+    oferty_g = [o for o in stare if o['src'] == 'Google' and o['dep'] >= od.isoformat()]
+    plan = list(dict.fromkeys(grupa(o) for o in sorted(oferty_g, key=lambda o: o['total'] / o['pax'])))[:GOOGLE_KONTROLA]
+    miasta = ['KRK', 'WAW', 'GDN'] * 2 + ['WRO', 'KTW', 'POZ']
+    daty = [od + T.timedelta(days=i) for i in range((WYLOT_DO - od).days + 1)]
+    los = random.Random(dzis)
+    while len(plan) < GOOGLE_KONTROLA + GOOGLE_NOWE:
+        dep = los.choice(daty)
+        ret = dep + T.timedelta(days=los.choice([14, 15, 16, 18, 21]))
+        nowe = (los.choice(miasta), dep.isoformat(), ret.isoformat(), 2)
+        if nowe not in plan:
+            plan.append(nowe)
+    bledy = 0
+    for g in plan:
+        try:
+            swieze = google(klucz, *g, dzis)
+            print('Google', g, len(swieze), 'ofert', f"od {swieze[0]['total']} zł, {swieze[0]['air']}" if swieze else '')
+            oferty_g = [o for o in oferty_g if grupa(o) != g] + swieze
+        except Exception as e:
+            bledy += 1
+            print('Google', g, 'błąd:', str(e).replace(klucz, '***')[:300])
+        time.sleep(1)
+    return oferty_g, bledy == len(plan)
+
+
 def main():
     teraz = T.datetime.now(ZoneInfo('Europe/Warsaw'))
     dzis = teraz.date().isoformat()
@@ -120,21 +183,34 @@ def main():
     if not nowe:
         sys.exit('Kiwi nie zwróciło żadnych cen. Zostawiam poprzednie dane.')
 
-    # Oferty spoza Kiwi (wpisane ręcznie z Google Flights) znikają po 5 dniach od sprawdzenia.
+    z_google, google_padl = [o for o in stare['offers'] if o['src'] == 'Google'], False
+    klucz = os.environ.get('SERPAPI_KEY', '').strip()
+    google_dzien = stare.get('google')
+    if not klucz:
+        print('Brak klucza SERPAPI_KEY, pomijam Google.')
+    elif google_dzien == dzis:
+        print('Google już dziś sprawdzone, oszczędzam limit.')
+    else:
+        z_google, google_padl = ceny_google(klucz, z_google, od, dzis)
+        google_dzien = google_dzien if google_padl else dzis
+
+    # Oferty z Google znikają po 5 dniach od ostatniego sprawdzenia.
     granica = (teraz.date() - T.timedelta(days=5)).isoformat()
-    reszta = [o for o in stare['offers'] if o['src'] != 'Kiwi' and o['seen'] >= granica]
+    reszta = [o for o in z_google if o['seen'] >= granica]
     najlepsze = {}
     for o in reszta + nowe:
-        klucz = tuple(o[k] for k in ('src', 'from', 'air', 'dep', 'ret', 't1', 'pax'))
-        if klucz not in najlepsze or o['total'] < najlepsze[klucz]['total']:
-            najlepsze[klucz] = o
+        id_ = tuple(o[k] for k in ('src', 'from', 'air', 'dep', 'ret', 't1', 'pax'))
+        if id_ not in najlepsze or o['total'] < najlepsze[id_]['total']:
+            najlepsze[id_] = o
     lista = sorted(najlepsze.values(), key=lambda o: o['total'] / o['pax'])
     top = lista[0]
     historia = [h for h in stare['history'] if h['d'] != dzis]
     historia.append({'d': dzis, 'pp': round(top['total'] / top['pax']), 'from': top['from'], 'air': top['air']})
-    PLIK.write_text(json.dumps({'updated': teraz.isoformat(timespec='seconds'), 'history': historia, 'offers': lista},
+    PLIK.write_text(json.dumps({'updated': teraz.isoformat(timespec='seconds'), 'google': google_dzien, 'history': historia, 'offers': lista},
                                ensure_ascii=False, indent=1), encoding='utf-8')
     print(f"{len(lista)} ofert, najtaniej {historia[-1]}, nieudane zapytania: {bledy}")
+    if google_padl:
+        sys.exit('Google Flights (SerpApi) nie odpowiada. Sprawdź klucz i limit na serpapi.com. Ceny z Kiwi zapisane.')
 
 
 if __name__ == '__main__':
