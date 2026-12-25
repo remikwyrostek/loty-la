@@ -96,7 +96,9 @@ PRZESIADKI = {'AMS': 'Amsterdam', 'CDG': 'Paryż', 'LHR': 'Londyn', 'FRA': 'Fran
               'ZRH': 'Zurych', 'VIE': 'Wiedeń', 'CPH': 'Kopenhaga', 'HEL': 'Helsinki', 'ARN': 'Sztokholm',
               'OSL': 'Oslo', 'KEF': 'Reykjavik', 'IST': 'Stambuł', 'WAW': 'Warszawa', 'BRU': 'Bruksela',
               'DUB': 'Dublin', 'MAD': 'Madryt', 'LIS': 'Lizbona', 'JFK': 'Nowy Jork', 'EWR': 'Nowy Jork',
-              'ORD': 'Chicago', 'DFW': 'Dallas', 'SFO': 'San Francisco', 'SEA': 'Seattle', 'ATL': 'Atlanta'}
+              'ORD': 'Chicago', 'DFW': 'Dallas', 'SFO': 'San Francisco', 'SEA': 'Seattle', 'ATL': 'Atlanta',
+              'PDX': 'Portland', 'SLC': 'Salt Lake City', 'MSP': 'Minneapolis', 'DTW': 'Detroit', 'BOS': 'Boston',
+              'DEN': 'Denver', 'IAH': 'Houston', 'IAD': 'Waszyngton', 'PHL': 'Filadelfia', 'YYZ': 'Toronto'}
 
 
 def google(klucz, skad, dep, ret, osoby, dzis):
