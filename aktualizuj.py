@@ -101,6 +101,19 @@ PRZESIADKI = {'AMS': 'Amsterdam', 'CDG': 'Paryż', 'LHR': 'Londyn', 'FRA': 'Fran
               'DEN': 'Denver', 'IAH': 'Houston', 'IAD': 'Waszyngton', 'PHL': 'Filadelfia', 'YYZ': 'Toronto'}
 
 
+def wglad(w, skad, dep, ret, osoby, dzis):
+    """Historia cen i widełki typowej ceny według Google, przeliczone na osobę."""
+    if not w:
+        return None
+    zakres = w.get('typical_price_range') or [None, None]
+    os_ = lambda x: None if x is None else round(x / osoby)
+    dni = {}
+    for znacznik, cena in w.get('price_history') or []:
+        dni[T.datetime.fromtimestamp(znacznik, ZoneInfo('Europe/Warsaw')).date().isoformat()] = os_(cena)
+    return {'from': skad, 'dep': dep, 'ret': ret, 'pax': osoby, 'poziom': w.get('price_level'), 'teraz': os_(w.get('lowest_price')),
+            'od': os_(zakres[0]), 'do': os_(zakres[1]), 'hist': sorted(dni.items()), 'seen': dzis}
+
+
 def google(klucz, skad, dep, ret, osoby, dzis):
     parametry = dict(engine='google_flights', departure_id=skad, arrival_id=CEL, outbound_date=dep, return_date=ret,
                      type=1, travel_class=1, adults=osoby, currency='PLN', hl='pl', gl='pl', deep_search='true',
@@ -124,11 +137,11 @@ def google(klucz, skad, dep, ret, osoby, dzis):
                       'total': round(lot['price']), 'pax': osoby, 'seen': dzis})
         if len(wynik) == 4:
             break
-    return wynik
+    return wynik, wglad(dane.get('price_insights') or {}, skad, dep, ret, osoby, dzis)
 
 
 def ceny_google(klucz, stare, od, dzis):
-    """Zwraca aktualne oferty z Google i liczbę błędów."""
+    """Zwraca aktualne oferty z Google, wglądy w historię cen i informację, czy wszystko padło."""
     grupa = lambda o: (o['from'], o['dep'], o['ret'], o['pax'])
     oferty_g = [o for o in stare if o['src'] == 'Google' and o['dep'] >= od.isoformat()]
     plan = list(dict.fromkeys(grupa(o) for o in sorted(oferty_g, key=lambda o: o['total'] / o['pax'])))[:GOOGLE_KONTROLA]
@@ -141,17 +154,20 @@ def ceny_google(klucz, stare, od, dzis):
         nowe = (los.choice(miasta), dep.isoformat(), ret.isoformat(), 2)
         if nowe not in plan:
             plan.append(nowe)
-    bledy = 0
+    bledy, wglady = 0, []
     for g in plan:
         try:
-            swieze = google(klucz, *g, dzis)
+            swieze, w = google(klucz, *g, dzis)
             print('Google', g, len(swieze), 'ofert', f"od {swieze[0]['total']} zł, {swieze[0]['air']}" if swieze else '')
             oferty_g = [o for o in oferty_g if grupa(o) != g] + swieze
+            if w:
+                wglady.append(w)
+                print('   wgląd:', {k: v for k, v in w.items() if k != 'hist'}, len(w['hist']), 'dni historii', w['hist'][:2], w['hist'][-2:])
         except Exception as e:
             bledy += 1
             print('Google', g, 'błąd:', str(e).replace(klucz, '***')[:300])
         time.sleep(1)
-    return oferty_g, bledy == len(plan)
+    return oferty_g, wglady, bledy == len(plan)
 
 
 def main():
@@ -186,14 +202,19 @@ def main():
         sys.exit('Kiwi nie zwróciło żadnych cen. Zostawiam poprzednie dane.')
 
     z_google, google_padl = [o for o in stare['offers'] if o['src'] == 'Google'], False
+    wglady = stare.get('wglad', [])
     klucz = os.environ.get('SERPAPI_KEY', '').strip()
     google_dzien = stare.get('google')
     if not klucz:
         print('Brak klucza SERPAPI_KEY, pomijam Google.')
-    elif google_dzien == dzis:
+    elif google_dzien == dzis and 'wglad' in stare:
         print('Google już dziś sprawdzone, oszczędzam limit.')
     else:
-        z_google, google_padl = ceny_google(klucz, z_google, od, dzis)
+        z_google, swieze, google_padl = ceny_google(klucz, z_google, od, dzis)
+        id_w = lambda w: (w['from'], w['dep'], w['ret'], w['pax'])
+        nowe_id = {id_w(w) for w in swieze}
+        stare_od = (teraz.date() - T.timedelta(days=14)).isoformat()
+        wglady = swieze + [w for w in wglady if id_w(w) not in nowe_id and w['seen'] >= stare_od]
         google_dzien = google_dzien if google_padl else dzis
 
     # Oferty z Google znikają po 5 dniach od ostatniego sprawdzenia.
@@ -208,7 +229,7 @@ def main():
     top = lista[0]
     historia = [h for h in stare['history'] if h['d'] != dzis]
     historia.append({'d': dzis, 'pp': round(top['total'] / top['pax']), 'from': top['from'], 'air': top['air']})
-    PLIK.write_text(json.dumps({'updated': teraz.isoformat(timespec='seconds'), 'google': google_dzien, 'history': historia, 'offers': lista},
+    PLIK.write_text(json.dumps({'updated': teraz.isoformat(timespec='seconds'), 'google': google_dzien, 'wglad': wglady, 'history': historia, 'offers': lista},
                                ensure_ascii=False, indent=1), encoding='utf-8')
     print(f"{len(lista)} ofert, najtaniej {historia[-1]}, nieudane zapytania: {bledy}")
     if google_padl:
