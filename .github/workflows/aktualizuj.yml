@@ -1,7 +1,7 @@
 name: Aktualizuj ceny
 on:
   schedule:
-    - cron: '39 7 * * *' # UTC: 8:39 zimą, 9:39 latem czasu polskiego
+    - cron: '17 */2 * * *' # Kiwi co 2 godziny; Google raz dziennie (limit SerpApi)
   workflow_dispatch:
   push:
     branches: [main]

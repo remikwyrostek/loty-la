@@ -199,7 +199,11 @@ def main():
             bledy += 1
         time.sleep(2)
     if not nowe:
-        sys.exit('Kiwi nie zwróciło żadnych cen. Zostawiam poprzednie dane.')
+        wiek = teraz - T.datetime.fromisoformat(stare['updated'])
+        if wiek < T.timedelta(hours=24):
+            print('Kiwi nie zwróciło żadnych cen. Zostawiam poprzednie dane, spróbuję za 2 godziny.')
+            return
+        sys.exit('Kiwi nie zwraca cen od ponad doby. Strona pokazuje stare dane.')
 
     z_google, google_padl = [o for o in stare['offers'] if o['src'] == 'Google'], False
     wglady = stare.get('wglad', [])
@@ -215,7 +219,7 @@ def main():
         nowe_id = {id_w(w) for w in swieze}
         stare_od = (teraz.date() - T.timedelta(days=14)).isoformat()
         wglady = swieze + [w for w in wglady if id_w(w) not in nowe_id and w['seen'] >= stare_od]
-        google_dzien = google_dzien if google_padl else dzis
+        google_dzien = dzis  # jedna próba dziennie, także po błędzie
 
     # Oferty z Google znikają po 5 dniach od ostatniego sprawdzenia.
     granica = (teraz.date() - T.timedelta(days=5)).isoformat()
@@ -228,7 +232,9 @@ def main():
     lista = sorted(najlepsze.values(), key=lambda o: o['total'] / o['pax'])
     top = lista[0]
     historia = [h for h in stare['history'] if h['d'] != dzis]
-    historia.append({'d': dzis, 'pp': round(top['total'] / top['pax']), 'from': top['from'], 'air': top['air']})
+    wpis = {'d': dzis, 'pp': round(top['total'] / top['pax']), 'from': top['from'], 'air': top['air']}
+    wczesniej = [h for h in stare['history'] if h['d'] == dzis and 'min' in h]
+    historia.append(min(wczesniej + [wpis | {'min': 1}], key=lambda h: h['pp']))  # najniższa cena dnia
     PLIK.write_text(json.dumps({'updated': teraz.isoformat(timespec='seconds'), 'google': google_dzien, 'wglad': wglady, 'history': historia, 'offers': lista},
                                ensure_ascii=False, indent=1), encoding='utf-8')
     print(f"{len(lista)} ofert, najtaniej {historia[-1]}, nieudane zapytania: {bledy}")

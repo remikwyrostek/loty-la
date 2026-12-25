@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8"><title>Loty do Los Angeles</title>
-<meta name="claude:search" content="Polskojęzyczna tablica najtańszych lotów z Polski do Los Angeles na wrzesień 2027 na 2–3 tygodnie. Wybiera się liczbę osób od 2 do 8, miasto wylotu i długość pobytu, a strona pokazuje cenę za osobę i za grupę. Wygląd plakatu z zachodem słońca, palmami i biletami. Tracker cen lotów, flight price tracker.">
+<meta name="claude:search" content="Polskojęzyczna tablica najtańszych lotów z Polski do Los Angeles na wrzesień 2027 na 2–3 tygodnie, z oceną, czy cena to okazja. Wybiera się liczbę osób od 2 do 8, miasto wylotu i długość pobytu, a strona pokazuje cenę za osobę i za grupę. Wygląd plakatu z zachodem słońca, palmami i biletami. Tracker cen lotów, flight price tracker.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Righteous&display=swap">
@@ -20,7 +20,7 @@ h1,h2,.big{font-family:Righteous,Outfit,sans-serif;font-weight:400;line-height:1
 .hero .in{position:relative}
 .hero h1{font-size:clamp(34px,8vw,52px)}
 .hero p{margin:6px 0 0;font-weight:600}
-#bestsub{max-width:34ch;text-wrap:balance}.hero .big{font-size:clamp(60px,17vw,120px);margin-top:18px}
+#bv{display:inline-block;background:#3a1228;color:#ffe9d6;border-radius:14px;padding:4px 14px;margin-top:10px}#bv[hidden]{display:none}#bestsub{max-width:34ch;text-wrap:balance}.hero .big{font-size:clamp(60px,17vw,120px);margin-top:18px}
 </style>
 <header class="hero">
 <svg viewBox="100 130 300 290" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
@@ -31,7 +31,7 @@ h1,h2,.big{font-family:Righteous,Outfit,sans-serif;font-weight:400;line-height:1
 <use href="#palm" transform="translate(-24 128) scale(.7)"/>
 <path d="M-2600 420V406H0Q200 392 400 408V420z" fill="#3a1228"/></svg>
 <div class="in"><h1>Loty do Los Angeles</h1><p>Wrzesień 2027, 2–3 tygodnie, w obie strony</p>
-<div class="big" id="best">…</div><p id="bestsub">Wczytuję ceny</p></div></header>
+<div class="big" id="best">…</div><p id="bestsub">Wczytuję ceny</p><p id="bv" hidden></p></div></header>
 <style>
 .ctl{padding-block:20px 6px;display:grid;gap:14px}
 .pax{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border-radius:18px;padding:10px 12px 10px 18px;margin-top:-52px;position:relative}
@@ -59,6 +59,20 @@ button{font:600 16px Outfit,sans-serif;min-height:44px;border-radius:22px;border
 .b i{display:block;font-style:normal;background:var(--acc);color:var(--on);border-radius:8px;padding:4px 10px;font-weight:700;white-space:nowrap}
 footer{color:var(--soft);font-size:15px;padding-bottom:40px;max-width:66ch}
 </style>
+<style>
+#deal{background:var(--card);border-radius:18px;padding:18px;margin:8px 0 14px}#deal[hidden]{display:none}
+#deal h2{font-size:26px}#deal p{margin:8px 0 0;max-width:62ch}
+.g{position:relative;margin:56px 0 0}.g .z{display:flex;height:18px;border-radius:9px;overflow:hidden}
+.z i:nth-child(1){background:#0b8f8a}.z i:nth-child(2){background:#ffc46b}.z i:nth-child(3){background:#e2563f}
+.g .m{position:absolute;bottom:0;width:4px;height:30px;margin-left:-2px;background:var(--ink);border-radius:2px}
+.g .m b{position:absolute;bottom:32px;white-space:nowrap;transform:translateX(-50%);left:2px}
+.g .m.l b{transform:none;left:0}.g .m.r b{transform:translateX(-100%);left:4px}
+.lab{display:flex;font-size:14px;color:var(--soft);margin-top:6px}.lab span{line-height:1.3;padding-right:6px}
+.tag{display:inline-block;border-radius:12px;padding:2px 10px;font-size:14px;font-weight:700;margin-top:6px;border:2px solid currentColor}
+.t3{background:var(--acc);border-color:var(--acc);color:var(--on)}.t2{color:var(--acc)}.t1{color:var(--soft)}.t0{color:light-dark(#b23a24,#ff9b85)}
+</style>
+<section id="deal" hidden aria-label="Czy to okazja"><h2 id="dh"></h2><p id="dp"></p>
+<div class="g"><div class="z" id="dz"></div><div class="m" id="dm"><b id="dv"></b></div></div><div class="lab" id="dl"></div><p id="dt"></p></section>
 <section id="list" aria-label="Oferty"></section><button id="moreb" hidden>Pokaż więcej lotów</button>
 <section id="hist" hidden><h2>Najniższa cena dzień po dniu</h2><div id="bars"></div></section>
 <footer>Ceny pochodzą z Kiwi.com i Google Flights, są za dorosłych w klasie ekonomicznej. Loty z Kiwi są bez łączenia osobnych biletów. Bagaż rejestrowany może być dodatkowo płatny. Cena potrafi zmienić się w ciągu godziny, więc przed zakupem sprawdź ją przyciskiem przy ofercie.</footer></main>
@@ -78,6 +92,24 @@ return'https://www.google.com/travel/flights/search?tfs='+btoa(String.fromCharCo
 const kayak=(o,n)=>`https://www.kayak.pl/flights/${encodeURIComponent(o.from)}-LAX/${encodeURIComponent(o.dep)}/${encodeURIComponent(o.ret)}/${n}adults?sort=price_a`;
 const st=(n,v)=>n?n+(n<2?' przesiadka':' przesiadki')+(v?': '+esc(v):''):'bez przesiadek',stops=o=>'Tam '+st(o.stops,o.via)+(o.bstops==null?'':'<br>Powrót '+st(o.bstops,o.bvia));
 let more=false;const pick=()=>{const m=new Map;for(const o of D.offers){const k=[o.src,o.from,o.air,o.dep,o.ret,o.t1].join('|'),p=m.get(k),f=x=>x.pax>=S.n?x.pax:99-x.pax;if(!p||f(o)<f(p))m.set(k,o)}return[...m.values()]};
+const SK={KRK:'z Krakowa',WAW:'z Warszawy',GDN:'z Gdańska',WRO:'z Wrocławia',KTW:'z Katowic',POZ:'z Poznania'};
+const med=a=>{a=[...a].sort((x,y)=>x-y);const m=a.length>>1;return a.length%2?a[m]:Math.round((a[m-1]+a[m])/2)};
+// Typowe widełki ceny za osobę według Google: dla miasta, a gdy ich brak, dla całej Polski
+const range=c=>{const all=(D.wglad||[]).filter(w=>w.od&&w.do),a=all.filter(w=>w.from==c),u=a.length?a:all;return u.length?{od:med(u.map(w=>w.od)),do:med(u.map(w=>w.do)),own:!!a.length,pl:med(all.map(w=>w.od))}:null};
+const verdict=(pp,c)=>{const k=range(c);if(!k)return null;const low=k.od+(k.do-k.od)*.25;
+ if(pp<k.od)return pp<=k.pl*1.02?[3,'Okazja']:[2,'Tanio jak na to miasto'];
+ return pp<=low?[2,'Dobra cena']:pp<=k.do?[1,'Normalna cena']:[0,'Drogo']};
+function deal(b){
+ const k=b&&range(b.from);$('deal').hidden=$('bv').hidden=!k;if(!k)return;
+ const pp=b.total/b.pax,v=verdict(pp,b.from),a=Math.min(k.od*.8,pp*.97),z=Math.max(k.do*1.12,pp*1.03),x=n=>(n-a)/(z-a)*100;
+ $('bv').textContent=v[1];$('dh').textContent={3:'Tak, to okazja',2:v[1]=='Dobra cena'?'Dobra cena, ale jeszcze nie okazja':'Tanio jak na to miasto',1:'Normalna cena, bez okazji',0:'Teraz jest drogo'}[v[0]];
+ $('dp').textContent=(k.own?`Loty ${SK[b.from]||'z miasta '+b.city}`:'Loty z Polski')+` do LA kosztują zwykle od ${zl(k.od)} do ${zl(k.do)} za osobę. `+(v[0]==3?`Ta cena jest o ${zl(k.od-pp)} niższa niż dolna granica, a tak tanio bywa rzadko.`:pp>=k.od?`Okazja zaczyna się poniżej ${zl(k.od)}.`:'Z innych miast bywa taniej.');
+ const w=[x(k.od),x(k.do)-x(k.od),100-x(k.do)];
+ $('dz').innerHTML=w.map(n=>`<i style="width:${n}%"></i>`).join('');
+ $('dl').innerHTML=['okazja','zwykła cena','drogo'].map((t,i)=>`<span style="width:${w[i]}%">${t}</span>`).join('');
+ const q=x(pp);$('dm').style.left=q+'%';$('dm').className='m'+(q<18?' l':q>82?' r':'');$('dv').textContent='Teraz '+zl(pp);
+ const H=D.history||[],m=H.reduce((p,h)=>h.pp<=p.pp?h:p,H[0]),y=H[H.length-2],d=y&&H[H.length-1].pp-y.pp;
+ $('dt').textContent=(H.length>1?`Śledzimy ceny od ${H.length} dni. Najniższa do tej pory: ${zl(m.pp)} (${day(m.d).toLocaleDateString('pl-PL',{day:'numeric',month:'long'})}). `+(d?`Od poprzedniego dnia ${d<0?'spadek':'wzrost'} o ${zl(Math.abs(d))}. `:''):'Własną historię cen zbieramy od dziś, z każdym dniem będzie dłuższa. ')+'Widełki pochodzą z Google Flights. Nikt nie zagwarantuje, że taniej już nie będzie.'}
 function draw(){
  try{localStorage.setItem('la-loty',JSON.stringify(S))}catch{}
  $('paxn').textContent=os(S.n);$('less').disabled=S.n<3;$('more').disabled=S.n>7;if(!D)return;
@@ -86,15 +118,17 @@ function draw(){
  const all=pick().filter(o=>(!S.city||o.from==S.city)&&(!S.w||(S.w==2?len(o)<18:len(o)>=18))&&(!S.d||!o.stops&&!o.bstops)).sort((x,y)=>x.total/x.pax-y.total/y.pax);
  const a=more?all:all.slice(0,10),b=all[0];$('moreb').hidden=more||all.length<11;$('best').textContent=b?zl(b.total/b.pax):'Brak';
  $('bestsub').textContent=b?`za osobę, ${b.city}, ${b.air}. ${os(S.n)}: ${S.n>b.pax?'ok. ':''}${zl(b.total/b.pax*S.n)}`:'Zmień filtry, żeby zobaczyć oferty';
- $('list').innerHTML=a.map(o=>{const pp=o.total/o.pax,est=S.n>o.pax;return`<article class="t"><div class="r"><div><h2>${esc(o.city)} → LA</h2><small>${esc(o.air)}, cena z ${o.src=='Kiwi'?'Kiwi.com':'Google Flights'}</small></div><div class="p">${zl(pp)}<small>za osobę</small></div></div>
+ deal(b);$('list').innerHTML=a.map(o=>{const pp=o.total/o.pax,est=S.n>o.pax,v=verdict(pp,o.from);return`<article class="t"><div class="r"><div><h2>${esc(o.city)} → LA</h2><small>${esc(o.air)}, cena z ${o.src=='Kiwi'?'Kiwi.com':'Google Flights'}</small>${v?`<span class="tag t${v[0]}">${v[1]}</span>`:''}</div><div class="p">${zl(pp)}<small>za osobę</small></div></div>
 <div class="cut"><b>${esc(fd(o.dep))} – ${esc(fd(o.ret))}</b>, ${len(o)} nocy<small>Wylot ${esc(o.t1)}, lądowanie ${esc(o.t2)}, ${esc(o.dur)}<br>${stops(o)}${o.src=='Kiwi'?'<br>'+(o.bag?'Bagaż podręczny w cenie':'W cenie tylko mała torba'):''}</small></div>
 <div><span class="sum">${os(S.n)}: ${est?'ok. ':''}${zl(pp*S.n)}</span><small>${est?`Cena sprawdzona dla ${o.pax} osób, przy większej grupie może wzrosnąć`:`Cena sprawdzona dla ${o.pax} osób`}${o.seen&&o.seen<D.updated.slice(0,10)?', '+esc(fd(o.seen)):''}${o.src=='Kiwi'&&S.n!=o.pax?`. Link do Kiwi też jest dla ${o.pax} osób`:''}</small></div>
 <div class="go">${(o.src=='Kiwi'&&/^https:\/\/(www\.)?kiwi\.com\//.test(o.url)?[[o.url,'Kup w Kiwi.com'],[google(o,S.n),'Porównaj w Google']]:[[google(o,S.n),'Sprawdź w Google'],[kayak(o,S.n),'Porównaj w Kayak']]).map(([h,t])=>`<a href="${esc(h)}" target="_blank" rel="noopener">${t}</a>`).join('')}</div></article>`}).join('')||'<p>Nic nie pasuje do tych filtrów.</p>';
  const u=new Date(D.updated),h=(Date.now()-u)/36e5;
- $('when').textContent='Ceny sprawdzone '+u.toLocaleString('pl-PL',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+(h>36?`. Uwaga: to ceny sprzed ${Math.floor(h/24)} dni.`:'. Nowe codziennie około 10:00.');
+ $('when').textContent='Ceny sprawdzone '+u.toLocaleString('pl-PL',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+(h>36?`. Uwaga: to ceny sprzed ${Math.floor(h/24)} dni.`:'. Strona sama pobiera nowe: Kiwi mniej więcej co 2 godziny, Google raz dziennie.');
  const H=(D.history||[]).slice(-14),m=Math.max(...H.map(x=>x.pp));$('hist').hidden=H.length<2;
  $('bars').innerHTML=H.map(x=>`<div class="b"><span>${esc(day(x.d).toLocaleDateString('pl-PL',{day:'numeric',month:'numeric'}))}</span><i style="width:${Math.max(30,x.pp/m*100)}%">${zl(x.pp)}</i></div>`).join('')}
 $('moreb').onclick=()=>{more=true;draw()};$('less').onclick=()=>{S.n--;draw()};$('more').onclick=()=>{S.n++;draw()};
 $('chips').onclick=e=>{const k=e.target.dataset?.k;if(!k)return;const[a,v]=k.split(':');if(a=='c')S.city=v;if(a=='w')S.w=S.w==v?0:+v;if(a=='d')S.d=!S.d;draw();[...$('chips').children].find(b=>b.dataset.k==k)?.focus()};
-draw();fetch('data.json?'+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;draw()}).catch(()=>{$('best').textContent='Ups';$('bestsub').textContent='Nie udało się wczytać cen. Odśwież stronę.'});
+const load=()=>fetch('data.json?'+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{if(!D||d.updated!=D.updated){D=d;draw()}});
+setInterval(()=>{if(!document.hidden)load().catch(()=>{})},3e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&D)load().catch(()=>{})});
+draw();load().catch(()=>{$('best').textContent='Ups';$('bestsub').textContent='Nie udało się wczytać cen. Odśwież stronę.'});
 }</script></body></html>
