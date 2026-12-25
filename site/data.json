@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T21:59:13+01:00",
+ "updated": "2026-12-25T22:01:31+01:00",
  "google": "2026-12-25",
  "wglad": [
   {
@@ -80,7 +80,8 @@
    "d": "2026-12-25",
    "pp": 2793,
    "from": "KRK",
-   "air": "Finnair"
+   "air": "Finnair",
+   "min": 1
   }
  ],
  "offers": [
@@ -357,7 +358,7 @@
    "total": 6061,
    "pax": 2,
    "bag": true,
-   "url": "https://kiwi.com/u/typjuruw54",
+   "url": "https://kiwi.com/u/4vc7h2zm6d",
    "seen": "2026-12-25"
   },
   {
@@ -377,7 +378,7 @@
    "total": 6124,
    "pax": 2,
    "bag": true,
-   "url": "https://kiwi.com/u/8phvpkq3js",
+   "url": "https://kiwi.com/u/xcgxscjkyt",
    "seen": "2026-12-25"
   },
   {
@@ -397,7 +398,7 @@
    "total": 6133,
    "pax": 2,
    "bag": true,
-   "url": "https://kiwi.com/u/gf9mbk78qw",
+   "url": "https://kiwi.com/u/9dnh6puu3c",
    "seen": "2026-12-25"
   },
   {
@@ -417,7 +418,7 @@
    "total": 6176,
    "pax": 2,
    "bag": true,
-   "url": "https://kiwi.com/u/rurvjcu88j",
+   "url": "https://kiwi.com/u/vjpdp335f8",
    "seen": "2026-12-25"
   },
   {
@@ -453,7 +454,27 @@
    "total": 6220,
    "pax": 2,
    "bag": true,
-   "url": "https://kiwi.com/u/99q3j5xr88",
+   "url": "https://kiwi.com/u/72v86jsw85",
+   "seen": "2026-12-25"
+  },
+  {
+   "src": "Kiwi",
+   "from": "WAW",
+   "city": "Warszawa",
+   "air": "Finnair",
+   "stops": 1,
+   "via": "Helsinki",
+   "bstops": 1,
+   "bvia": "Helsinki",
+   "dep": "2027-09-11",
+   "ret": "2027-09-25",
+   "t1": "08:55",
+   "t2": "17:10",
+   "dur": "17 h 15 min",
+   "total": 6311,
+   "pax": 2,
+   "bag": true,
+   "url": "https://kiwi.com/u/9s8nk7szqv",
    "seen": "2026-12-25"
   },
   {
@@ -473,27 +494,7 @@
    "total": 6311,
    "pax": 2,
    "bag": true,
-   "url": "https://kiwi.com/u/p62p9f96yq",
-   "seen": "2026-12-25"
-  },
-  {
-   "src": "Kiwi",
-   "from": "WAW",
-   "city": "Warszawa",
-   "air": "Finnair",
-   "stops": 1,
-   "via": "Helsinki",
-   "bstops": 1,
-   "bvia": "Helsinki",
-   "dep": "2027-09-01",
-   "ret": "2027-09-18",
-   "t1": "08:55",
-   "t2": "17:10",
-   "dur": "17 h 15 min",
-   "total": 6311,
-   "pax": 2,
-   "bag": true,
-   "url": "https://kiwi.com/u/3tbhm2525j",
+   "url": "https://kiwi.com/u/j9j6ut9trx",
    "seen": "2026-12-25"
   },
   {
@@ -513,7 +514,7 @@
    "total": 6313,
    "pax": 2,
    "bag": false,
-   "url": "https://kiwi.com/u/uqdu8v2r3j",
+   "url": "https://kiwi.com/u/bj839trpdc",
    "seen": "2026-12-25"
   },
   {
@@ -533,7 +534,7 @@
    "total": 6313,
    "pax": 2,
    "bag": false,
-   "url": "https://kiwi.com/u/t4fwdddwdr",
+   "url": "https://kiwi.com/u/c4d26ggxsp",
    "seen": "2026-12-25"
   },
   {
@@ -553,7 +554,7 @@
    "total": 25254,
    "pax": 8,
    "bag": false,
-   "url": "https://kiwi.com/u/2b9rm4wzbp",
+   "url": "https://kiwi.com/u/zbh5z22353",
    "seen": "2026-12-25"
   },
   {
@@ -573,7 +574,7 @@
    "total": 6365,
    "pax": 2,
    "bag": false,
-   "url": "https://kiwi.com/u/tndnjtu66f",
+   "url": "https://kiwi.com/u/pj9pws5frx",
    "seen": "2026-12-25"
   },
   {
@@ -593,7 +594,7 @@
    "total": 6407,
    "pax": 2,
    "bag": false,
-   "url": "https://kiwi.com/u/xwjczck9k5",
+   "url": "https://kiwi.com/u/dds5u23z3t",
    "seen": "2026-12-25"
   },
   {
@@ -613,7 +614,7 @@
    "total": 6407,
    "pax": 2,
    "bag": false,
-   "url": "https://kiwi.com/u/2v3r62bu9x",
+   "url": "https://kiwi.com/u/umk74m2zq2",
    "seen": "2026-12-25"
   },
   {
@@ -633,7 +634,7 @@
    "total": 25690,
    "pax": 8,
    "bag": true,
-   "url": "https://kiwi.com/u/6xsk9kft3d",
+   "url": "https://kiwi.com/u/j6yjsk6nf7",
    "seen": "2026-12-25"
   },
   {
@@ -653,7 +654,7 @@
    "total": 6614,
    "pax": 2,
    "bag": true,
-   "url": "https://kiwi.com/u/s2kb6jhk96",
+   "url": "https://kiwi.com/u/5kgv62tj5c",
    "seen": "2026-12-25"
   },
   {
@@ -897,7 +898,7 @@
    "total": 7398,
    "pax": 2,
    "bag": false,
-   "url": "https://kiwi.com/u/pqmxud2hnc",
+   "url": "https://kiwi.com/u/b2jxf3m252",
    "seen": "2026-12-25"
   },
   {
@@ -917,7 +918,7 @@
    "total": 7440,
    "pax": 2,
    "bag": false,
-   "url": "https://kiwi.com/u/q54brd4c7u",
+   "url": "https://kiwi.com/u/tchd8ccz5c",
    "seen": "2026-12-25"
   },
   {
@@ -937,7 +938,7 @@
    "total": 7479,
    "pax": 2,
    "bag": true,
-   "url": "https://kiwi.com/u/8sru5kqfx8",
+   "url": "https://kiwi.com/u/gs6uzkr497",
    "seen": "2026-12-25"
   },
   {
@@ -957,7 +958,7 @@
    "total": 30069,
    "pax": 8,
    "bag": true,
-   "url": "https://kiwi.com/u/fubwdjyjsd",
+   "url": "https://kiwi.com/u/z5v7dzkj6p",
    "seen": "2026-12-25"
   },
   {
@@ -977,7 +978,7 @@
    "total": 30069,
    "pax": 8,
    "bag": true,
-   "url": "https://kiwi.com/u/tnd2rzvdnz",
+   "url": "https://kiwi.com/u/bd4p5jpxw6",
    "seen": "2026-12-25"
   },
   {
@@ -997,7 +998,7 @@
    "total": 7518,
    "pax": 2,
    "bag": true,
-   "url": "https://kiwi.com/u/pbp2q83tb8",
+   "url": "https://kiwi.com/u/fk4fz9bw6h",
    "seen": "2026-12-25"
   },
   {
@@ -1017,27 +1018,7 @@
    "total": 30084,
    "pax": 8,
    "bag": true,
-   "url": "https://kiwi.com/u/6qun2rw9rq",
-   "seen": "2026-12-25"
-  },
-  {
-   "src": "Kiwi",
-   "from": "KRK",
-   "city": "Kraków",
-   "air": "LOT",
-   "stops": 1,
-   "via": "Warszawa",
-   "bstops": 1,
-   "bvia": "Warszawa",
-   "dep": "2027-09-02",
-   "ret": "2027-09-17",
-   "t1": "14:55",
-   "t2": "20:05",
-   "dur": "14 h 10 min",
-   "total": 30084,
-   "pax": 8,
-   "bag": true,
-   "url": "https://kiwi.com/u/tnxtnffcn9",
+   "url": "https://kiwi.com/u/xm66zfxjcj",
    "seen": "2026-12-25"
   },
   {
@@ -1057,7 +1038,27 @@
    "total": 30084,
    "pax": 8,
    "bag": true,
-   "url": "https://kiwi.com/u/8pyr7y8zu6",
+   "url": "https://kiwi.com/u/ubuk3p255t",
+   "seen": "2026-12-25"
+  },
+  {
+   "src": "Kiwi",
+   "from": "KRK",
+   "city": "Kraków",
+   "air": "LOT",
+   "stops": 1,
+   "via": "Warszawa",
+   "bstops": 1,
+   "bvia": "Warszawa",
+   "dep": "2027-09-02",
+   "ret": "2027-09-17",
+   "t1": "14:55",
+   "t2": "20:05",
+   "dur": "14 h 10 min",
+   "total": 30084,
+   "pax": 8,
+   "bag": true,
+   "url": "https://kiwi.com/u/wf65tt6vnu",
    "seen": "2026-12-25"
   },
   {
@@ -1093,7 +1094,27 @@
    "total": 7527,
    "pax": 2,
    "bag": true,
-   "url": "https://kiwi.com/u/uhp8xtys4m",
+   "url": "https://kiwi.com/u/n5g2chnsqc",
+   "seen": "2026-12-25"
+  },
+  {
+   "src": "Kiwi",
+   "from": "KTW",
+   "city": "Katowice",
+   "air": "LOT",
+   "stops": 1,
+   "via": "Warszawa",
+   "bstops": 1,
+   "bvia": "Warszawa",
+   "dep": "2027-09-07",
+   "ret": "2027-09-25",
+   "t1": "14:55",
+   "t2": "20:05",
+   "dur": "14 h 10 min",
+   "total": 7527,
+   "pax": 2,
+   "bag": true,
+   "url": "https://kiwi.com/u/4r74dcdfjj",
    "seen": "2026-12-25"
   },
   {
@@ -1113,47 +1134,7 @@
    "total": 7527,
    "pax": 2,
    "bag": true,
-   "url": "https://kiwi.com/u/n7mkqs82qr",
-   "seen": "2026-12-25"
-  },
-  {
-   "src": "Kiwi",
-   "from": "KTW",
-   "city": "Katowice",
-   "air": "LOT",
-   "stops": 1,
-   "via": "Warszawa",
-   "bstops": 1,
-   "bvia": "Warszawa",
-   "dep": "2027-09-07",
-   "ret": "2027-09-25",
-   "t1": "14:55",
-   "t2": "20:05",
-   "dur": "14 h 10 min",
-   "total": 7527,
-   "pax": 2,
-   "bag": true,
-   "url": "https://kiwi.com/u/777hqdb3p3",
-   "seen": "2026-12-25"
-  },
-  {
-   "src": "Kiwi",
-   "from": "KTW",
-   "city": "Katowice",
-   "air": "LOT",
-   "stops": 1,
-   "via": "Warszawa",
-   "bstops": 1,
-   "bvia": "Warszawa",
-   "dep": "2027-09-09",
-   "ret": "2027-09-28",
-   "t1": "14:55",
-   "t2": "20:05",
-   "dur": "14 h 10 min",
-   "total": 7527,
-   "pax": 2,
-   "bag": true,
-   "url": "https://kiwi.com/u/mqcprduhks",
+   "url": "https://kiwi.com/u/7ck3bfhxk7",
    "seen": "2026-12-25"
   },
   {
@@ -1173,7 +1154,7 @@
    "total": 7527,
    "pax": 2,
    "bag": true,
-   "url": "https://kiwi.com/u/s7cfyv8uwq",
+   "url": "https://kiwi.com/u/d6vzdbnnnh",
    "seen": "2026-12-25"
   },
   {
@@ -1193,7 +1174,27 @@
    "total": 7527,
    "pax": 2,
    "bag": true,
-   "url": "https://kiwi.com/u/rpp6m768cm",
+   "url": "https://kiwi.com/u/gjgvjgkpu7",
+   "seen": "2026-12-25"
+  },
+  {
+   "src": "Kiwi",
+   "from": "KTW",
+   "city": "Katowice",
+   "air": "LOT",
+   "stops": 1,
+   "via": "Warszawa",
+   "bstops": 1,
+   "bvia": "Warszawa",
+   "dep": "2027-09-09",
+   "ret": "2027-09-28",
+   "t1": "14:55",
+   "t2": "20:05",
+   "dur": "14 h 10 min",
+   "total": 7527,
+   "pax": 2,
+   "bag": true,
+   "url": "https://kiwi.com/u/nt3xxy69y3",
    "seen": "2026-12-25"
   },
   {
@@ -1213,7 +1214,7 @@
    "total": 7544,
    "pax": 2,
    "bag": true,
-   "url": "https://kiwi.com/u/vqcsn33g4w",
+   "url": "https://kiwi.com/u/u45wxj8sdq",
    "seen": "2026-12-25"
   },
   {
@@ -1233,7 +1234,7 @@
    "total": 7544,
    "pax": 2,
    "bag": true,
-   "url": "https://kiwi.com/u/yzhr8bn7qx",
+   "url": "https://kiwi.com/u/2f4qhsjb3j",
    "seen": "2026-12-25"
   },
   {
@@ -1253,7 +1254,7 @@
    "total": 7555,
    "pax": 2,
    "bag": false,
-   "url": "https://kiwi.com/u/mmzqc27ngp",
+   "url": "https://kiwi.com/u/3c5d3v4wnv",
    "seen": "2026-12-25"
   },
   {
@@ -1305,7 +1306,7 @@
    "total": 7604,
    "pax": 2,
    "bag": true,
-   "url": "https://kiwi.com/u/5z82vzmju3",
+   "url": "https://kiwi.com/u/5qf86rsp5b",
    "seen": "2026-12-25"
   },
   {
@@ -1349,26 +1350,6 @@
    "via": "",
    "bstops": 0,
    "bvia": "",
-   "dep": "2027-09-06",
-   "ret": "2027-09-23",
-   "t1": "11:20",
-   "t2": "14:40",
-   "dur": "12 h 20 min",
-   "total": 30696,
-   "pax": 8,
-   "bag": true,
-   "url": "https://kiwi.com/u/gcgs2kh5sn",
-   "seen": "2026-12-25"
-  },
-  {
-   "src": "Kiwi",
-   "from": "WAW",
-   "city": "Warszawa",
-   "air": "LOT",
-   "stops": 0,
-   "via": "",
-   "bstops": 0,
-   "bvia": "",
    "dep": "2027-09-12",
    "ret": "2027-09-25",
    "t1": "16:45",
@@ -1377,7 +1358,7 @@
    "total": 30696,
    "pax": 8,
    "bag": true,
-   "url": "https://kiwi.com/u/2bdmqhhqqc",
+   "url": "https://kiwi.com/u/29fkv56dus",
    "seen": "2026-12-25"
   },
   {
@@ -1394,10 +1375,10 @@
    "t1": "11:20",
    "t2": "14:40",
    "dur": "12 h 20 min",
-   "total": 7675,
-   "pax": 2,
+   "total": 30696,
+   "pax": 8,
    "bag": true,
-   "url": "https://kiwi.com/u/m2ftm85f3u",
+   "url": "https://kiwi.com/u/p6rnsmbnnb",
    "seen": "2026-12-25"
   },
   {
@@ -1417,7 +1398,27 @@
    "total": 7675,
    "pax": 2,
    "bag": true,
-   "url": "https://kiwi.com/u/9d8x2hqqjk",
+   "url": "https://kiwi.com/u/gdk46fm2pb",
+   "seen": "2026-12-25"
+  },
+  {
+   "src": "Kiwi",
+   "from": "WAW",
+   "city": "Warszawa",
+   "air": "LOT",
+   "stops": 0,
+   "via": "",
+   "bstops": 0,
+   "bvia": "",
+   "dep": "2027-09-06",
+   "ret": "2027-09-23",
+   "t1": "11:20",
+   "t2": "14:40",
+   "dur": "12 h 20 min",
+   "total": 7675,
+   "pax": 2,
+   "bag": true,
+   "url": "https://kiwi.com/u/qrr3kfcbqc",
    "seen": "2026-12-25"
   },
   {
@@ -1453,7 +1454,7 @@
    "total": 7717,
    "pax": 2,
    "bag": false,
-   "url": "https://kiwi.com/u/vuvbrmjdzn",
+   "url": "https://kiwi.com/u/t3yzkvxwyj",
    "seen": "2026-12-25"
   },
   {
@@ -1473,7 +1474,7 @@
    "total": 31119,
    "pax": 8,
    "bag": true,
-   "url": "https://kiwi.com/u/2sf8c37szd",
+   "url": "https://kiwi.com/u/w27bgm4fyj",
    "seen": "2026-12-25"
   },
   {
@@ -1493,7 +1494,7 @@
    "total": 7784,
    "pax": 2,
    "bag": true,
-   "url": "https://kiwi.com/u/sx7phb84bu",
+   "url": "https://kiwi.com/u/brvvq3wjq4",
    "seen": "2026-12-25"
   },
   {
@@ -1513,7 +1514,7 @@
    "total": 7784,
    "pax": 2,
    "bag": true,
-   "url": "https://kiwi.com/u/p5mhzg83xx",
+   "url": "https://kiwi.com/u/53ry8mx3xc",
    "seen": "2026-12-25"
   },
   {
@@ -1533,7 +1534,7 @@
    "total": 31136,
    "pax": 8,
    "bag": true,
-   "url": "https://kiwi.com/u/khxgdvkg6g",
+   "url": "https://kiwi.com/u/pbn976828b",
    "seen": "2026-12-25"
   },
   {
@@ -1553,7 +1554,7 @@
    "total": 31136,
    "pax": 8,
    "bag": true,
-   "url": "https://kiwi.com/u/ygw8gu3vrj",
+   "url": "https://kiwi.com/u/zfjyq4bj9x",
    "seen": "2026-12-25"
   },
   {
@@ -1573,7 +1574,7 @@
    "total": 7790,
    "pax": 2,
    "bag": true,
-   "url": "https://kiwi.com/u/95m9gktz43",
+   "url": "https://kiwi.com/u/nwsg5gcm2c",
    "seen": "2026-12-25"
   },
   {
@@ -1593,7 +1594,7 @@
    "total": 7794,
    "pax": 2,
    "bag": true,
-   "url": "https://kiwi.com/u/tj2t75v88c",
+   "url": "https://kiwi.com/u/9gsqqjbfd7",
    "seen": "2026-12-25"
   },
   {
@@ -1613,7 +1614,7 @@
    "total": 7836,
    "pax": 2,
    "bag": true,
-   "url": "https://kiwi.com/u/ztzgkqgr6f",
+   "url": "https://kiwi.com/u/gs6t4xngwy",
    "seen": "2026-12-25"
   },
   {
@@ -1633,7 +1634,7 @@
    "total": 7853,
    "pax": 2,
    "bag": true,
-   "url": "https://kiwi.com/u/6rdnzpccqp",
+   "url": "https://kiwi.com/u/mjnswfc2wm",
    "seen": "2026-12-25"
   },
   {
@@ -1653,7 +1654,7 @@
    "total": 8024,
    "pax": 2,
    "bag": true,
-   "url": "https://kiwi.com/u/h7f75psncu",
+   "url": "https://kiwi.com/u/47ydvzb3ux",
    "seen": "2026-12-25"
   },
   {
@@ -1673,7 +1674,7 @@
    "total": 8047,
    "pax": 2,
    "bag": true,
-   "url": "https://kiwi.com/u/z9xtgm3sur",
+   "url": "https://kiwi.com/u/jz8jvddztj",
    "seen": "2026-12-25"
   },
   {
@@ -1693,7 +1694,7 @@
    "total": 8515,
    "pax": 2,
    "bag": false,
-   "url": "https://kiwi.com/u/urdgdtbzyx",
+   "url": "https://kiwi.com/u/ch9bj92z6h",
    "seen": "2026-12-25"
   },
   {
@@ -1729,7 +1730,7 @@
    "total": 8744,
    "pax": 2,
    "bag": false,
-   "url": "https://kiwi.com/u/5y353t46c7",
+   "url": "https://kiwi.com/u/zphqtnrb2m",
    "seen": "2026-12-25"
   },
   {
@@ -1749,7 +1750,7 @@
    "total": 8803,
    "pax": 2,
    "bag": false,
-   "url": "https://kiwi.com/u/m9jvpufcvx",
+   "url": "https://kiwi.com/u/bdzgq9bm9t",
    "seen": "2026-12-25"
   },
   {
@@ -1769,7 +1770,7 @@
    "total": 8820,
    "pax": 2,
    "bag": false,
-   "url": "https://kiwi.com/u/tmfrfympw9",
+   "url": "https://kiwi.com/u/q7cw9j9zd2",
    "seen": "2026-12-25"
   },
   {
