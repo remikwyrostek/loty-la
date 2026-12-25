@@ -1,2 +1,10 @@
-# loty-la
-Najtańsze loty z Polski do Los Angeles
+# Loty do Los Angeles
+
+Najtańsze loty z Polski do LA, wrzesień 2027, 2–3 tygodnie, 2–8 osób.
+
+**Strona:** https://remikwyrostek.github.io/loty-la/
+
+- `aktualizuj.py` codziennie rano pobiera ceny z Kiwi.com i zapisuje je w `site/data.json`. Uruchamia go GitHub Actions.
+- Ręczne odświeżenie: zakładka **Actions** → **Aktualizuj ceny** → **Run workflow**.
+- Daty, miasta i długość pobytu zmienisz na początku pliku `aktualizuj.py`.
+- Jeśli ceny się nie pobiorą, strona pokazuje poprzednie z datą sprawdzenia, a uruchomienie w Actions kończy się błędem.
